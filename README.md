@@ -187,6 +187,10 @@ The software is licensed under the MIT license.
 
 ## History
 
+**2026-11-07 V2.3.18**
+- Debug metadata: a function label is mapped to its source line, so `Step Over` on a call no longer jumps to the previous line
+- nanoclib 0.2.10: step over a call stops after the call returns; TLS socket close no longer affects other connected clients
+
 **2026-11-06 V2.3.17**
 - `printf` supports width and zero padding (`%2d`, `%02d`, `%-3d`, `%4s`)
 - Clearer compile error for local/parameter `str8` variables
