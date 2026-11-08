@@ -187,6 +187,9 @@ The software is licensed under the MIT license.
 
 ## History
 
+**2026-11-07 V2.3.19**
+- Add C-style initializer lists for global arrays: `int32 a[4] = {0, 2, 3, 1}`
+
 **2026-11-07 V2.3.18**
 - Debug metadata: a function label is mapped to its source line, so `Step Over` on a call no longer jumps to the previous line
 - nanoclib 0.2.10: step over a call stops after the call returns; TLS socket close no longer affects other connected clients

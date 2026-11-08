@@ -60,6 +60,8 @@ payload(1, 2, mp2)
 payload(1, 2, mstr(1))
 printf("payloads ok\n")
 printf("width [%2d][%02d]\n", 5, 5)
+int32 ai[3] = {4, 5, 6}
+printf("arr %d %d %d %d\n", ai[0], ai[1], ai[2], ai[3])
 int32 r = add(2, 3)
 printf("%d %d %d %d %d %s %d\n", a, b, c, r + add(1, 1), fib(6), greeting(), g())
 y = add(y, 1)
