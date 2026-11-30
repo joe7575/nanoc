@@ -52,6 +52,7 @@ printf("keep %d\n", keep(7))
 int32 mp[1]
 int32 mi = 2
 printf("mod %d %d\n", mi mod 3, mi % 3)
+printf("andor %d %d %d\n", mi and 1, mi or 0, mi and mi)
 int32 mp2[1]
 func str8 mstr(int32 x) {
     return "x"
