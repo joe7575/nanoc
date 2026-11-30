@@ -92,6 +92,7 @@ EXTERNAL_FUNCTIONS = {
     "kvs_set": (3, ["num", "num", "num"]),
     "kvs_get": (2, ["num", "num"]),
     "fire_on_can": (4, ["num", "num", "num", "ref"]),
+    "payload": (3, ["num", "num", "ref_str"]),
 }
 
 
@@ -703,6 +704,16 @@ class NcChecker:
             self.match(LBRACKET)
             self.compile_expression()
             self.match(RBRACKET)
+            if self.peek_type() == EQ:
+                # Initializer list: int32 arr[4] = {0, 2, 3, 1}
+                self.match(EQ)
+                self.match(LBRACE)
+                while self.peek_type() != RBRACE and not self.at_end():
+                    self.compile_expression()
+                    if self.peek_type() != ord(','):
+                        break
+                    self.next()
+                self.match(RBRACE)
         else:
             # Variable: int32 x = expr
             self.sym_add(name, ID, is_local=self.in_func)
